@@ -146,7 +146,7 @@ class _PembacaState extends State<Pembaca> {
       ),
       body: LayoutBuilder(builder: (context, box) {
         // Layar lebar (tablet / laptop): tampilkan dua halaman berhadapan seperti kitab terbuka.
-        final dua = box.maxWidth > box.maxHeight * 1.1;
+        final dua = box.maxWidth > box.maxHeight * 1.1 && MediaQuery.sizeOf(context).shortestSide >= 600;
         return PageView.builder(
           key: ValueKey(dua),
           controller: _controller(dua),
@@ -249,7 +249,7 @@ class HalamanKitab extends StatelessWidget {
             decoration: const BoxDecoration(color: Colors.white),
             child: Padding(
                 padding: const EdgeInsets.fromLTRB(26, 16, 26, 20),
-                child: Column(children: [
+                child: baris.first['t'] == 'sampul' ? _sampul() : Column(children: [
                   _kepala(),
                   const SizedBox(height: 8),
                   Expanded(
@@ -265,6 +265,30 @@ class HalamanKitab extends StatelessWidget {
               ),
           ),
         ),
+      ),
+    );
+  }
+
+  /// Sampul kitab: kaligrafi judul dan nama pengarang, hitam-putih.
+  Widget _sampul() {
+    return Container(
+      decoration: BoxDecoration(border: Border.all(width: 2.5)),
+      padding: const EdgeInsets.all(5),
+      child: Container(
+        decoration: BoxDecoration(border: Border.all(width: 0.8)),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 26),
+        child: Column(children: [
+          Text(_basmalah, style: _gaya(15)),
+          const Spacer(flex: 2),
+          FittedBox(child: Text(kitab.namaAr, style: _gaya(54, tebal: true).copyWith(height: 1.6))),
+          const SizedBox(height: 6),
+          const Text('❖ ❖ ❖', style: TextStyle(fontSize: 12)),
+          const Spacer(flex: 2),
+          Text('تَأْلِيْفُ', style: _gaya(18)),
+          const SizedBox(height: 6),
+          FittedBox(child: Text(kitab.pengarangAr, style: _gaya(22, tebal: true))),
+          const Spacer(flex: 3),
+        ]),
       ),
     );
   }

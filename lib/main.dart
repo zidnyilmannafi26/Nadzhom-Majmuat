@@ -7,6 +7,9 @@ import 'reader.dart';
 
 void main() => runApp(const NadzhomApp());
 
+/// Aksen kuning hanya untuk menu awal; isi kitab tetap hitam-putih.
+const kKuning = Color(0xFFF2C230);
+
 class NadzhomApp extends StatelessWidget {
   const NadzhomApp({super.key});
 
@@ -92,10 +95,13 @@ class _MenuAwalState extends State<MenuAwal> {
                     const SizedBox(height: 18),
                     const _GarisGanda(),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Pilih kitab',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, color: Colors.black54, letterSpacing: 1),
+                    Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        decoration: BoxDecoration(color: kKuning, borderRadius: BorderRadius.circular(20)),
+                        child: const Text('Pilih kitab',
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                      ),
                     ),
                     const SizedBox(height: 16),
                     if (daftar == null)
@@ -110,12 +116,6 @@ class _MenuAwalState extends State<MenuAwal> {
                           terakhir: _prefs?.getInt('hal_${k.id}'),
                           onTap: () => _buka(k),
                         ),
-                    const SizedBox(height: 24),
-                    const Text(
-                      'Layout halaman tetap — posisi baris sama di semua HP',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 11, color: Colors.black45),
-                    ),
                   ],
                 ),
               ),
@@ -133,7 +133,7 @@ class _GarisGanda extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
-      Container(height: 2, color: Colors.black),
+      Container(height: 4, color: kKuning),
       const SizedBox(height: 3),
       Container(height: 0.6, color: Colors.black),
     ]);
@@ -157,7 +157,7 @@ class _KartuKitab extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            padding: const EdgeInsets.fromLTRB(16, 12, 0, 12),
             child: Row(
               children: [
                 const Icon(Icons.chevron_left, size: 20),
@@ -185,6 +185,8 @@ class _KartuKitab extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   style: const TextStyle(fontFamily: 'Amiri', fontSize: 26, height: 1.5),
                 ),
+                const SizedBox(width: 14),
+                Container(width: 6, height: 56, color: kKuning),
               ],
             ),
           ),

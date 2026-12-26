@@ -2,9 +2,12 @@ nama: Tashrif
 namaAr: اَلْأَمْثِلَةُ التَّصْرِيْفِيَّةُ
 judulHalaman: الأمثلة التصريفية
 keterangan: KH. Ma'shum Ali · sharaf · istilahi & lughawi lengkap
-halamanAwal: 2
+halamanAwal: 1
+pengarangAr: الشَّيْخُ مُحَمَّدُ مَعْصُوْمُ بْنُ عَلِيٍّ
 barisPerHalaman: 22
 ---
+@sampul
+@pb
 // Sumber: al-Amtsilah at-Tashrifiyah, cetakan Maktabah Salim Nabhan Surabaya (pembagian halaman mengikuti cetakan ini).
 // Tabel istilahi terbagi dua halaman berhadapan: halaman kanan (genap) madhi s/d isim fa'il, halaman kiri (ganjil) sisanya.
 // Di HP tegak tampil satu-satu; di tablet/laptop tampil berhadapan seperti kitab terbuka.

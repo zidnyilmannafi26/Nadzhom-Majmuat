@@ -2,9 +2,12 @@ nama: Aqidatul Awwam
 namaAr: عَقِيْدَةُ الْعَوَامِّ
 judulHalaman: عقيدة العوام
 keterangan: Syekh Ahmad al-Marzuqi · tauhid · 57 bait
-halamanAwal: 2
+halamanAwal: 1
+pengarangAr: الشَّيْخُ أَحْمَدُ الْمَرْزُوْقِيُّ
 barisPerHalaman: 12
 ---
+@sampul
+@pb
 // ===== halaman 2 =====
 @basmalah
 أَبْدَأُ بِاسْمِ اللّٰهِ وَالرَّحْمٰنِ | وَبِالرَّحِيْمِ دَائِمِ الْإِحْسَانِ

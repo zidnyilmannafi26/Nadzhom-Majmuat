@@ -2,9 +2,12 @@ nama: Nadzhom Imrithi
 namaAr: اَلْعِمْرِيْطِيُّ
 judulHalaman: العمريطى
 keterangan: Syekh Syarafuddin Yahya al-Imrithi · nahwu · 254 bait
-halamanAwal: 3
+halamanAwal: 2
+pengarangAr: الشَّيْخُ شَرَفُ الدِّيْنِ يَحْيَى الْعِمْرِيْطِيُّ
 barisPerHalaman: 12
 ---
+@sampul
+@pb
 // Sumber teks bait 33 dst: ad-Durrah al-Bahiyyah, Maktabah Syamilah no. 2084.
 @basmalah
 اَلْحَمْدُ لِلّٰهِ الَّذِيْ قَدْ وَفَّقَا | لِلْعِلْمِ خَيْرَ خَلْقِهِ وَلِلتُّقَى
