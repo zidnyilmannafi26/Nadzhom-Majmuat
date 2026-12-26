@@ -15,6 +15,7 @@ Replace this placeholder with a concise description of what this project does, w
 - Initial commit
 - New feature: feat: Flutter app Majmu'at Nadzhom with fixed page layout [android/app/src/main/kotlin/com/majmuat/nadzhom/MainActivity.kt]
 - New feature: feat: complete all five kitab, page-turn animation, remove side tab [lib/kitab.dart]
+- New feature: feat: covers, yellow menu accents, one page on phones, remove footer note [lib/kitab.dart]
 
 ## Key files
 - `android/app/src/main/kotlin/com/majmuat/nadzhom/MainActivity.kt`
@@ -35,6 +36,7 @@ Replace this placeholder with a concise description of what this project does, w
 - `assets/kitab/tashrif.txt`
 - `lib/reader.dart`
 - `.projectmem/summary.md`
+- `lib/main.dart`
 
 ## Open questions
 - None logged yet.

@@ -7,8 +7,6 @@ import 'reader.dart';
 
 void main() => runApp(const NadzhomApp());
 
-/// Aksen kuning hanya untuk menu awal; isi kitab tetap hitam-putih.
-const kKuning = Color(0xFFF2C230);
 
 class NadzhomApp extends StatelessWidget {
   const NadzhomApp({super.key});
@@ -67,60 +65,74 @@ class _MenuAwalState extends State<MenuAwal> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: FutureBuilder<List<Kitab>>(
-          future: _kitab,
-          builder: (context, snap) {
-            if (snap.hasError) {
-              return Center(child: Text('Gagal memuat kitab: ${snap.error}'));
-            }
-            final daftar = snap.data;
-            return Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
-                  children: [
-                    const Text(
-                      'مَجْمُوْعَةُ النَّظْمِ',
-                      textAlign: TextAlign.center,
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(fontFamily: 'Amiri', fontSize: 40, height: 1.4),
-                    ),
-                    const Text(
-                      "MAJMU'AT NADZHOM",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13, letterSpacing: 4, fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 18),
-                    const _GarisGanda(),
-                    const SizedBox(height: 18),
-                    Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                        decoration: BoxDecoration(color: kKuning, borderRadius: BorderRadius.circular(20)),
-                        child: const Text('Pilih kitab',
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 1)),
+      body: DecoratedBox(
+        // Latar kuning muda bergradasi lembut ke krem, hanya di menu awal.
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFFE27A), Color(0xFFFFF1B8), Color(0xFFFFFAE6)],
+            stops: [0, 0.38, 1],
+          ),
+        ),
+        child: SafeArea(
+          child: FutureBuilder<List<Kitab>>(
+            future: _kitab,
+            builder: (context, snap) {
+              if (snap.hasError) {
+                return Center(child: Text('Gagal memuat kitab: ${snap.error}'));
+              }
+              final daftar = snap.data;
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 36, 20, 28),
+                    children: [
+                      const Text(
+                        'مَجْمُوْعَةُ النَّظْمِ',
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontFamily: 'Amiri', fontSize: 42, height: 1.4, color: Color(0xFF1A1A1A)),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    if (daftar == null)
+                      const Text(
+                        "MAJMU'AT NADZHOM",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12, letterSpacing: 5, fontWeight: FontWeight.w700, color: Color(0xFF3D3300)),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Kitab nadzhom pesantren untuk hafalan',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 13, color: Color(0xFF6B5B1E)),
+                      ),
+                      const SizedBox(height: 22),
+                      const _GarisGanda(),
+                      const SizedBox(height: 22),
                       const Padding(
-                        padding: EdgeInsets.all(32),
-                        child: Center(child: CircularProgressIndicator()),
-                      )
-                    else
-                      for (final k in daftar)
-                        _KartuKitab(
-                          kitab: k,
-                          terakhir: _prefs?.getInt('hal_${k.id}'),
-                          onTap: () => _buka(k),
-                        ),
-                  ],
+                        padding: EdgeInsets.only(left: 4, bottom: 10),
+                        child: Text('PILIH KITAB',
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 2, color: Color(0xFF3D3300))),
+                      ),
+                      if (daftar == null)
+                        const Padding(
+                          padding: EdgeInsets.all(32),
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      else
+                        for (var i = 0; i < daftar.length; i++)
+                          _KartuKitab(
+                            nomor: i + 1,
+                            kitab: daftar[i],
+                            terakhir: _prefs?.getInt('hal_${daftar[i].id}'),
+                            onTap: () => _buka(daftar[i]),
+                          ),
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -132,17 +144,21 @@ class _GarisGanda extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      Container(height: 4, color: kKuning),
-      const SizedBox(height: 3),
-      Container(height: 0.6, color: Colors.black),
+    return Row(children: [
+      Expanded(child: Container(height: 1, color: const Color(0xFF3D3300))),
+      const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10),
+        child: Text('❖', style: TextStyle(fontSize: 12, color: Color(0xFF3D3300))),
+      ),
+      Expanded(child: Container(height: 1, color: const Color(0xFF3D3300))),
     ]);
   }
 }
 
 class _KartuKitab extends StatelessWidget {
-  const _KartuKitab({required this.kitab, required this.terakhir, required this.onTap});
+  const _KartuKitab({required this.nomor, required this.kitab, required this.terakhir, required this.onTap});
 
+  final int nomor;
   final Kitab kitab;
   final int? terakhir;
   final VoidCallback onTap;
@@ -151,43 +167,61 @@ class _KartuKitab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Material(
-        color: Colors.white,
-        shape: const RoundedRectangleBorder(side: BorderSide(color: Colors.black, width: 1.2)),
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 0, 12),
-            child: Row(
-              children: [
-                const Icon(Icons.chevron_left, size: 20),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(kitab.nama,
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 2),
-                      Text(kitab.keterangan,
-                          style: const TextStyle(fontSize: 12, color: Colors.black54)),
-                      if (terakhir != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text('Terakhir dibaca: hal. $terakhir',
-                              style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic)),
-                        ),
-                    ],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: const [BoxShadow(color: Color(0x1F7A5C00), blurRadius: 12, offset: Offset(0, 4))],
+        ),
+        child: Material(
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: Color(0xFF1A1A1A), width: 1),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            splashColor: const Color(0x33FFD23F),
+            highlightColor: const Color(0x1AFFD23F),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+              child: Row(
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(color: Color(0xFFFFE680), shape: BoxShape.circle),
+                    child: Text(angkaArab(nomor),
+                        style: const TextStyle(fontFamily: 'Amiri', fontSize: 17, fontWeight: FontWeight.w700, height: 1.1)),
                   ),
-                ),
-                Text(
-                  kitab.namaAr,
-                  textDirection: TextDirection.rtl,
-                  style: const TextStyle(fontFamily: 'Amiri', fontSize: 26, height: 1.5),
-                ),
-                const SizedBox(width: 14),
-                Container(width: 6, height: 56, color: kKuning),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(kitab.nama, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 2),
+                        Text(kitab.keterangan, style: const TextStyle(fontSize: 12, color: Colors.black54)),
+                        if (terakhir != null)
+                          Container(
+                            margin: const EdgeInsets.only(top: 6),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(color: const Color(0xFFFFF3C4), borderRadius: BorderRadius.circular(6)),
+                            child: Text('Lanjut hal. $terakhir',
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF5C4A00))),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    kitab.namaAr,
+                    textDirection: TextDirection.rtl,
+                    style: const TextStyle(fontFamily: 'Amiri', fontSize: 26, height: 1.5),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
