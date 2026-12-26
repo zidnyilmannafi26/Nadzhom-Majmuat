@@ -10,7 +10,8 @@ Kitab: Alfiyyah Ibnu Malik, Imrithi, Jurumiyah, Tashrif (Amtsilah Tashrifiyah), 
 ## Fitur
 - Menu awal pilih kitab, desain hitam-putih.
 - Geser halaman seperti kitab Arab (halaman berikutnya di kiri).
-- Kepala halaman (nomor dalam kapsul hitam + nama kitab) dan tab samping, mengikuti kitab cetak.
+- Kepala halaman (nomor dalam kapsul hitam + nama kitab), mengikuti kitab cetak.
+- Animasi balik kertas saat pindah halaman.
 - Layar lebar (tablet/laptop): dua halaman berhadapan; tabel tashrif tampil utuh kanan-kiri.
 - Mode hafalan: tutup syathr kedua atau seluruh bait, ketuk baris untuk membuka.
 - Ingat halaman terakhir tiap kitab, lompat ke halaman, slider halaman.
@@ -36,14 +37,14 @@ syathr awal | syathr tsani        <- satu bait
 dihitung otomatis (tampil tiap kelipatan 5). Pakai `@pb` agar pergantian halaman
 sama persis dengan kitabmu.
 
-**Status isi** (perlu ditashih dengan kitab asli):
-| Kitab | Isi sekarang |
-|---|---|
-| Alfiyyah | hal. 3–6, bait 1–51 |
-| Imrithi | hal. 3–5, bait 1–32 |
-| Jurumiyah | hal. 2–8, sampai bab al-af'al |
-| Tashrif | hal. 2–5, bab 1–3 (istilahi) |
-| Aqidatul Awwam | lengkap 57 bait |
+**Isi kitab** (tetap tashih dengan kitab asli):
+| Kitab | Isi | Sumber teks |
+|---|---|---|
+| Alfiyyah | lengkap 1002 bait, hal. 3–80 | al-Khulashah, tahqiq Dr. Abdul Muhsin al-Qasim (Maktabah Syamilah no. 1091); bait 2 dan 10 disesuaikan cetakan pesantren |
+| Imrithi | lengkap 254 bait | bait 1–32 diketik dari cetakan pesantren, sisanya ad-Durrah al-Bahiyyah (Maktabah Syamilah no. 2084) |
+| Jurumiyah | lengkap | diberi harakat, dicocokkan dengan Matn al-Ajurrumiyyah (Maktabah Syamilah no. 11371) |
+| Tashrif | lengkap istilahi + lughawi, hal. 2–59 | ditranskrip dari scan al-Amtsilah at-Tashrifiyah cetakan Salim Nabhan (pembagian halaman mengikuti cetakan ini) |
+| Aqidatul Awwam | lengkap 57 bait | |
 
 ## Menjalankan
 ```

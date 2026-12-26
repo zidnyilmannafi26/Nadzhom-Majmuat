@@ -12,13 +12,11 @@ class Kitab {
     required this.keterangan,
     required this.halamanAwal,
     required this.barisPerHalaman,
-    required this.posisiTab,
     required this.halaman,
   });
 
   final String id, nama, namaAr, judulHalaman, keterangan;
   final int halamanAwal, barisPerHalaman;
-  final double posisiTab;
   final List<List<Map<String, dynamic>>> halaman;
 
   int get halamanAkhir => halamanAwal + halaman.length - 1;
@@ -78,7 +76,6 @@ class Kitab {
       keterangan: meta['keterangan'] ?? '',
       halamanAwal: int.parse(meta['halamanAwal']!),
       barisPerHalaman: per,
-      posisiTab: double.parse(meta['posisiTab'] ?? '0.3'),
       halaman: paginasi(baris, per),
     );
   }

@@ -168,9 +168,13 @@ class _PembacaState extends State<Pembaca> {
             } else {
               isi = _halaman(_halDari(i, false));
             }
-            return Padding(
-              padding: const EdgeInsets.all(10),
-              child: Center(child: FittedBox(child: isi)),
+            return _BalikKertas(
+              ctrl: _ctrl!,
+              index: i,
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Center(child: FittedBox(child: isi)),
+              ),
             );
           },
         );
@@ -243,8 +247,7 @@ class HalamanKitab extends StatelessWidget {
           height: kTinggi,
           child: DecoratedBox(
             decoration: const BoxDecoration(color: Colors.white),
-            child: Stack(children: [
-              Padding(
+            child: Padding(
                 padding: const EdgeInsets.fromLTRB(26, 16, 26, 20),
                 child: Column(children: [
                   _kepala(),
@@ -260,8 +263,6 @@ class HalamanKitab extends StatelessWidget {
                   ),
                 ]),
               ),
-              _tab(),
-            ]),
           ),
         ),
       ),
@@ -293,30 +294,6 @@ class HalamanKitab extends StatelessWidget {
     ]);
   }
 
-  Widget _tab() {
-    return Positioned(
-      top: kTinggi * kitab.posisiTab,
-      right: _genap ? 0 : null,
-      left: _genap ? null : 0,
-      child: Container(
-        width: 16,
-        height: 96,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: Colors.black,
-          borderRadius: BorderRadius.horizontal(
-            left: _genap ? const Radius.circular(6) : Radius.zero,
-            right: _genap ? Radius.zero : const Radius.circular(6),
-          ),
-        ),
-        child: RotatedBox(
-          quarterTurns: _genap ? 1 : 3,
-          child: Text(kitab.judulHalaman,
-              style: const TextStyle(fontFamily: 'Amiri', color: Colors.white, fontSize: 10, height: 1)),
-        ),
-      ),
-    );
-  }
 
   TextStyle _gaya(double size, {bool tebal = false}) => TextStyle(
         fontFamily: 'Amiri',
@@ -408,6 +385,46 @@ class HalamanKitab extends StatelessWidget {
             ),
           ),
       ]),
+    );
+  }
+}
+
+/// Efek membalik kertas: halaman yang sedang digeser berputar pada sisi
+/// tengah (seperti punggung kitab) dan sedikit menggelap.
+class _BalikKertas extends StatelessWidget {
+  const _BalikKertas({required this.ctrl, required this.index, required this.child});
+
+  final PageController ctrl;
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: ctrl,
+      child: child,
+      builder: (context, child) {
+        var d = 0.0;
+        if (ctrl.hasClients && ctrl.position.hasContentDimensions) {
+          d = ((ctrl.page ?? index.toDouble()) - index).clamp(-1.0, 1.0);
+        }
+        if (d == 0) return child!;
+        // PageView dibalik (RTL): d > 0 berarti halaman ini bergeser ke kanan.
+        return Transform(
+          alignment: d > 0 ? Alignment.centerLeft : Alignment.centerRight,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.0015)
+            ..rotateY(d * 1.3),
+          child: Stack(fit: StackFit.passthrough, children: [
+            child!,
+            Positioned.fill(
+              child: IgnorePointer(
+                child: ColoredBox(color: Colors.black.withValues(alpha: d.abs() * 0.45)),
+              ),
+            ),
+          ]),
+        );
+      },
     );
   }
 }

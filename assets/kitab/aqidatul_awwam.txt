@@ -4,7 +4,6 @@ judulHalaman: عقيدة العوام
 keterangan: Syekh Ahmad al-Marzuqi · tauhid · 57 bait
 halamanAwal: 2
 barisPerHalaman: 12
-posisiTab: 0.12
 ---
 // ===== halaman 2 =====
 @basmalah
