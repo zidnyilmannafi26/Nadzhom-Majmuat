@@ -26713,7 +26713,7 @@ $iJo:1}
 A.aop.prototype={
 $1(a){var s=A.cB().b
 s=s==null?null:s.canvasKitBaseUrl
-return(s==null?"https://www.gstatic.com/flutter-canvaskit/9cd60c2018612c4602571f959abc20236181c996/":s)+a},
+return(s==null?"canvaskit/":s)+a},
 $S:73}
 A.H_.prototype={
 l(){if(this.b)return
