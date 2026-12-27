@@ -3,7 +3,7 @@ namaAr: عَقِيْدَةُ الْعَوَامِّ
 judulHalaman: عقيدة العوام
 keterangan: Syekh Ahmad al-Marzuqi · tauhid · 57 bait
 halamanAwal: 1
-pengarangAr: الشَّيْخُ أَحْمَدُ الْمَرْزُوْقِيُّ
+pengarangAr: الشَّيْخُ أَحْمَدُ بْنُ مُحَمَّدٍ الْمَرْزُوْقِيُّ الْمَالِكِيُّ
 barisPerHalaman: 12
 ---
 @sampul

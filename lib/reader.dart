@@ -134,7 +134,22 @@ class _PembacaState extends State<Pembaca> {
     return Scaffold(
       backgroundColor: const Color(0xFF111111),
       appBar: AppBar(
-        title: Text('${k.nama}  ·  hal. $_hal', style: const TextStyle(fontSize: 16)),
+        backgroundColor: const Color(0xFFFFE27A),
+        foregroundColor: const Color(0xFF1A1A1A),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFFFE27A), Color(0xFFFFF1B8)],
+            ),
+            border: Border(bottom: BorderSide(color: Color(0x333D3300))),
+          ),
+        ),
+        title: Text(
+          '${k.nama}  ·  hal. $_hal',
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1A1A1A)),
+        ),
         actions: [
           IconButton(
             tooltip: _labelHafalan[_hafalan],
@@ -182,30 +197,45 @@ class _PembacaState extends State<Pembaca> {
       bottomNavigationBar: k.halaman.length < 2
           ? null
           : Container(
-              color: Colors.black,
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFFFFF1B8), Color(0xFFFFE27A)],
+                ),
+                border: Border(top: BorderSide(color: Color(0x333D3300))),
+              ),
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
               child: SafeArea(
                 top: false,
                 child: SizedBox(
                   height: 44,
                   child: Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: SliderTheme(
-                    data: const SliderThemeData(
-                      activeTrackColor: Colors.white,
-                      inactiveTrackColor: Colors.white24,
-                      thumbColor: Colors.white,
-                      overlayColor: Colors.white10,
-                      trackHeight: 1.5,
-                    ),
-                    child: Slider(
-                      min: k.halamanAwal.toDouble(),
-                      max: k.halamanAkhir.toDouble(),
-                      divisions: k.halamanAkhir - k.halamanAwal,
-                      value: _hal.toDouble(),
-                      onChanged: (v) => _pergiKe(v.round()),
-                    ),
-                  ),
+                    textDirection: TextDirection.rtl,
+                    child: Row(children: [
+                      Text(angkaArab(k.halamanAwal),
+                          style: const TextStyle(fontFamily: 'Amiri', fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF3D3300))),
+                      Expanded(
+                        child: SliderTheme(
+                          data: const SliderThemeData(
+                            activeTrackColor: Color(0xFF3D3300),
+                            inactiveTrackColor: Color(0x333D3300),
+                            thumbColor: Color(0xFF1A1A1A),
+                            overlayColor: Color(0x1F3D3300),
+                            trackHeight: 2,
+                          ),
+                          child: Slider(
+                            min: k.halamanAwal.toDouble(),
+                            max: k.halamanAkhir.toDouble(),
+                            divisions: k.halamanAkhir - k.halamanAwal,
+                            value: _hal.toDouble(),
+                            onChanged: (v) => _pergiKe(v.round()),
+                          ),
+                        ),
+                      ),
+                      Text(angkaArab(k.halamanAkhir),
+                          style: const TextStyle(fontFamily: 'Amiri', fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF3D3300))),
+                    ]),
                   ),
                 ),
               ),
@@ -237,6 +267,7 @@ class HalamanKitab extends StatelessWidget {
   Widget build(BuildContext context) {
     final baris = kitab.halaman[nomor - kitab.halamanAwal];
     final slot = math.max(kitab.barisPerHalaman, baris.length);
+    final isSampul = baris.first['t'] == 'sampul';
     return MediaQuery(
       // Abaikan pengaturan ukuran huruf sistem agar layout tetap.
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
@@ -246,48 +277,148 @@ class HalamanKitab extends StatelessWidget {
           width: kLebar,
           height: kTinggi,
           child: DecoratedBox(
-            decoration: const BoxDecoration(color: Colors.white),
+            decoration: isSampul
+                ? const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFFFFE27A), Color(0xFFFFF1B8), Color(0xFFFFFAE6)],
+                      stops: [0, 0.42, 1],
+                    ),
+                  )
+                : const BoxDecoration(color: Colors.white),
             child: Padding(
-                padding: const EdgeInsets.fromLTRB(26, 16, 26, 20),
-                child: baris.first['t'] == 'sampul' ? _sampul() : Column(children: [
-                  _kepala(),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: LayoutBuilder(builder: (context, box) {
-                      final h = box.maxHeight / slot;
-                      return Column(children: [
-                        for (var i = 0; i < baris.length; i++)
-                          SizedBox(height: h, child: _baris(baris, i, h)),
-                      ]);
-                    }),
-                  ),
-                ]),
-              ),
+              padding: isSampul ? const EdgeInsets.all(18) : const EdgeInsets.fromLTRB(26, 16, 26, 20),
+              child: isSampul
+                  ? _sampul()
+                  : Column(children: [
+                      _kepala(),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: LayoutBuilder(builder: (context, box) {
+                          final h = box.maxHeight / slot;
+                          return Column(children: [
+                            for (var i = 0; i < baris.length; i++)
+                              SizedBox(height: h, child: _baris(baris, i, h)),
+                          ]);
+                        }),
+                      ),
+                    ]),
+            ),
           ),
         ),
       ),
     );
   }
 
-  /// Sampul kitab: kaligrafi judul dan nama pengarang, hitam-putih.
+  /// Sampul kitab: bingkai klasik bergaya kitab pesantren, senada dengan gradasi kuning menu.
   Widget _sampul() {
+    const tinta = Color(0xFF1A1A1A);
+    const coklat = Color(0xFF3D3300);
+    const emas = Color(0xFF6B5B1E);
+    Widget permata([double s = 6]) => Transform.rotate(
+          angle: math.pi / 4,
+          child: Container(width: s, height: s, color: emas),
+        );
+    Widget sudut(Alignment align) => Align(
+          alignment: align,
+          child: Container(
+            width: 14,
+            height: 14,
+            decoration: BoxDecoration(
+              border: Border(
+                top: align.y < 0 ? const BorderSide(color: coklat, width: 2) : BorderSide.none,
+                bottom: align.y > 0 ? const BorderSide(color: coklat, width: 2) : BorderSide.none,
+                left: align.x < 0 ? const BorderSide(color: coklat, width: 2) : BorderSide.none,
+                right: align.x > 0 ? const BorderSide(color: coklat, width: 2) : BorderSide.none,
+              ),
+            ),
+          ),
+        );
+
     return Container(
-      decoration: BoxDecoration(border: Border.all(width: 2.5)),
-      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(border: Border.all(color: coklat, width: 2.2)),
+      padding: const EdgeInsets.all(4),
       child: Container(
-        decoration: BoxDecoration(border: Border.all(width: 0.8)),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 26),
-        child: Column(children: [
-          Text(_basmalah, style: _gaya(15)),
-          const Spacer(flex: 2),
-          FittedBox(child: Text(kitab.namaAr, style: _gaya(54, tebal: true).copyWith(height: 1.6))),
-          const SizedBox(height: 6),
-          const Text('❖ ❖ ❖', style: TextStyle(fontSize: 12)),
-          const Spacer(flex: 2),
-          Text('تَأْلِيْفُ', style: _gaya(18)),
-          const SizedBox(height: 6),
-          FittedBox(child: Text(kitab.pengarangAr, style: _gaya(22, tebal: true))),
-          const Spacer(flex: 3),
+        decoration: BoxDecoration(border: Border.all(color: emas, width: 0.9)),
+        child: Stack(children: [
+          for (final a in const [Alignment.topLeft, Alignment.topRight, Alignment.bottomLeft, Alignment.bottomRight])
+            Padding(padding: const EdgeInsets.all(6), child: sudut(a)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
+            child: Column(children: [
+              Text(_basmalah, style: _gaya(15).copyWith(color: coklat)),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: Container(height: 0.8, color: emas)),
+                Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: permata(5.5)),
+                Expanded(child: Container(height: 0.8, color: emas)),
+              ]),
+              const Spacer(flex: 2),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: tinta, width: 1.1),
+                  boxShadow: const [BoxShadow(color: Color(0x1F7A5C00), blurRadius: 12, offset: Offset(0, 4))],
+                ),
+                child: Column(children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(kitab.namaAr, style: _gaya(44, tebal: true).copyWith(height: 1.55, color: tinta)),
+                  ),
+                  const SizedBox(height: 6),
+                  Container(width: 56, height: 1.5, color: const Color(0xFFD4A72C)),
+                  const SizedBox(height: 8),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      kitab.nama.toUpperCase(),
+                      textDirection: TextDirection.ltr,
+                      style: const TextStyle(fontSize: 10.5, letterSpacing: 2.2, fontWeight: FontWeight.w700, color: emas),
+                    ),
+                  ),
+                ]),
+              ),
+              const Spacer(flex: 2),
+              Container(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFE680),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0x553D3300), width: 0.8),
+                ),
+                child: Text('الْمُؤَلِّفُ', style: _gaya(13.5, tebal: true).copyWith(color: coklat, height: 1.45)),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                kitab.pengarangAr,
+                textAlign: TextAlign.center,
+                style: _gaya(17.5, tebal: true).copyWith(height: 1.55, color: tinta),
+              ),
+              const Spacer(flex: 2),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                permata(4),
+                const SizedBox(width: 10),
+                permata(6),
+                const SizedBox(width: 10),
+                permata(4),
+              ]),
+              if (kitab.keterangan.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    kitab.keterangan,
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(fontSize: 10.5, color: emas, fontWeight: FontWeight.w500),
+                  ),
+                ),
+              ],
+            ]),
+          ),
         ]),
       ),
     );
