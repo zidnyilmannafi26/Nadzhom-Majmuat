@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'kitab.dart';
 
@@ -32,17 +31,6 @@ class _PembacaState extends State<Pembaca> {
   final _terbuka = <String>{};
   PageController? _ctrl;
   bool? _ctrlDuaHalaman;
-  SharedPreferences? _prefs;
-
-  @override
-  void initState() {
-    super.initState();
-    SharedPreferences.getInstance().then((p) {
-      _prefs = p;
-      final h = p.getInt('hal_${k.id}');
-      if (h != null && h >= k.halamanAwal && h <= k.halamanAkhir) _pergiKe(h);
-    });
-  }
 
   @override
   void dispose() {
@@ -66,10 +54,7 @@ class _PembacaState extends State<Pembaca> {
     return _ctrl!;
   }
 
-  void _simpan(int hal) {
-    setState(() => _hal = hal);
-    _prefs?.setInt('hal_${k.id}', hal);
-  }
+  void _simpan(int hal) => setState(() => _hal = hal);
 
   void _pergiKe(int hal) {
     _simpan(hal);

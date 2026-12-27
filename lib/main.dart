@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'kitab.dart';
 import 'reader.dart';
@@ -47,19 +46,11 @@ class MenuAwal extends StatefulWidget {
 
 class _MenuAwalState extends State<MenuAwal> {
   late final Future<List<Kitab>> _kitab = Kitab.muatSemua();
-  SharedPreferences? _prefs;
 
-  @override
-  void initState() {
-    super.initState();
-    SharedPreferences.getInstance().then((p) => setState(() => _prefs = p));
-  }
-
-  Future<void> _buka(Kitab k) async {
-    await Navigator.of(context).push(
+  void _buka(Kitab k) {
+    Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => Pembaca(kitab: k)),
     );
-    setState(() {}); // segarkan "terakhir dibaca"
   }
 
   @override
@@ -124,7 +115,6 @@ class _MenuAwalState extends State<MenuAwal> {
                           _KartuKitab(
                             nomor: i + 1,
                             kitab: daftar[i],
-                            terakhir: _prefs?.getInt('hal_${daftar[i].id}'),
                             onTap: () => _buka(daftar[i]),
                           ),
                     ],
@@ -156,11 +146,10 @@ class _GarisGanda extends StatelessWidget {
 }
 
 class _KartuKitab extends StatelessWidget {
-  const _KartuKitab({required this.nomor, required this.kitab, required this.terakhir, required this.onTap});
+  const _KartuKitab({required this.nomor, required this.kitab, required this.onTap});
 
   final int nomor;
   final Kitab kitab;
-  final int? terakhir;
   final VoidCallback onTap;
 
   @override
@@ -208,33 +197,18 @@ class _KartuKitab extends StatelessWidget {
                             style: const TextStyle(fontSize: 12.5, fontStyle: FontStyle.italic, color: Color(0xFF5C5338)),
                           ),
                         ],
-                        if (kitab.bidang.isNotEmpty || terakhir != null) ...[
+                        if (kitab.bidang.isNotEmpty) ...[
                           const SizedBox(height: 6),
-                          Wrap(
-                            spacing: 6,
-                            runSpacing: 4,
-                            children: [
-                              if (kitab.bidang.isNotEmpty)
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFFF8DC),
-                                    borderRadius: BorderRadius.circular(6),
-                                    border: Border.all(color: const Color(0x406B5B1E), width: 0.8),
-                                  ),
-                                  child: Text(
-                                    kitab.bidang,
-                                    style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, letterSpacing: 0.4, color: Color(0xFF6B5B1E)),
-                                  ),
-                                ),
-                              if (terakhir != null)
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                  decoration: BoxDecoration(color: const Color(0xFFFFE680), borderRadius: BorderRadius.circular(6)),
-                                  child: Text('Lanjut hal. $terakhir',
-                                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFF3D3300))),
-                                ),
-                            ],
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFE680),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              kitab.bidang,
+                              style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, letterSpacing: 0.4, color: Color(0xFF3D3300)),
+                            ),
                           ),
                         ],
                       ],
