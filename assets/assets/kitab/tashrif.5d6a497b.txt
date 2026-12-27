@@ -1,9 +1,11 @@
 nama: Tashrif
 namaAr: اَلْأَمْثِلَةُ التَّصْرِيْفِيَّةُ
 judulHalaman: الأمثلة التصريفية
-keterangan: KH. Ma'shum Ali · sharaf · istilahi & lughawi lengkap
+pengarang: KH. Ma'shum Ali
+bidang: Sharaf
 halamanAwal: 1
 pengarangAr: الشَّيْخُ مُحَمَّدُ مَعْصُوْمُ بْنُ عَلِيٍّ
+keteranganAr: اِصْطِلَاحِيٌّ وَلُغَوِيٌّ
 barisPerHalaman: 22
 ---
 @sampul

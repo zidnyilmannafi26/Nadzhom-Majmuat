@@ -2,15 +2,15 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.bin.35b297b9.json",
-      "hash": "35b297b9",
-      "size": 882,
+      "url": "assets/AssetManifest.0e89f10e.bin",
+      "hash": "0e89f10e",
+      "size": 658,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.eb58c4e3.bin",
-      "hash": "eb58c4e3",
-      "size": 658,
+      "url": "assets/AssetManifest.bin.553e973b.json",
+      "hash": "553e973b",
+      "size": 882,
       "urlHashed": true
     },
     {
@@ -38,33 +38,33 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/kitab/alfiyyah.8ac54b5b.txt",
-      "hash": "8ac54b5b",
-      "size": 156711,
+      "url": "assets/assets/kitab/alfiyyah.4ce1d5d9.txt",
+      "hash": "4ce1d5d9",
+      "size": 156740,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/kitab/aqidatul_awwam.dae4ca7d.txt",
-      "hash": "dae4ca7d",
-      "size": 8829,
+      "url": "assets/assets/kitab/aqidatul_awwam.ee72a260.txt",
+      "hash": "ee72a260",
+      "size": 8858,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/kitab/imrithi.ee52c171.txt",
-      "hash": "ee52c171",
-      "size": 39842,
+      "url": "assets/assets/kitab/imrithi.99a1b4d2.txt",
+      "hash": "99a1b4d2",
+      "size": 39872,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/kitab/jurumiyah.84b70172.txt",
-      "hash": "84b70172",
-      "size": 34254,
+      "url": "assets/assets/kitab/jurumiyah.315cf900.txt",
+      "hash": "315cf900",
+      "size": 34289,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/kitab/tashrif.9ca9b2da.txt",
-      "hash": "9ca9b2da",
-      "size": 124133,
+      "url": "assets/assets/kitab/tashrif.5d6a497b.txt",
+      "hash": "5d6a497b",
+      "size": 124175,
       "urlHashed": true
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "d9dc13f8",
+      "hash": "2d34fcde",
       "size": 14522,
       "urlHashed": false
     },
@@ -218,9 +218,9 @@
       "urlHashed": false
     },
     {
-      "url": "main.dart.988d1c11.js",
-      "hash": "988d1c11",
-      "size": 2633774,
+      "url": "main.dart.27df8d4b.js",
+      "hash": "27df8d4b",
+      "size": 2634832,
       "urlHashed": true
     },
     {

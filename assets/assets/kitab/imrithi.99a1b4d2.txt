@@ -1,9 +1,11 @@
 nama: Nadzhom Imrithi
 namaAr: اَلْعِمْرِيْطِيُّ
 judulHalaman: العمريطى
-keterangan: Syekh Syarafuddin Yahya al-Imrithi · nahwu · 254 bait
+pengarang: Syekh Syarafuddin Yahya al-Imrithi
+bidang: Nahwu
 halamanAwal: 2
 pengarangAr: الشَّيْخُ شَرَفُ الدِّيْنِ يَحْيَى الْعِمْرِيْطِيُّ
+keteranganAr: ٢٥٤ بَيْتًا
 barisPerHalaman: 12
 ---
 @sampul

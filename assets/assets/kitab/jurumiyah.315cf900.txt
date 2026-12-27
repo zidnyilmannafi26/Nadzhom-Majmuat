@@ -1,9 +1,11 @@
 nama: Jurumiyah
 namaAr: اَلْآجُرُّوْمِيَّةُ
 judulHalaman: الأجرومية
-keterangan: Imam Ibnu Ajurrum · nahwu · natsr (prosa)
+pengarang: Imam Ibnu Ajurrum
+bidang: Nahwu
 halamanAwal: 1
 pengarangAr: الْإِمَامُ مُحَمَّدُ بْنُ مُحَمَّدِ بْنِ دَاوُدَ الصِّنْهَاجِيُّ (ابْنُ آجُرُّوْمَ)
+keteranganAr: مَتْنٌ نَثْرِيٌّ
 barisPerHalaman: 12
 ---
 @sampul

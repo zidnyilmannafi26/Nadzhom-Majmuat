@@ -1,9 +1,11 @@
 nama: Alfiyyah Ibnu Malik
 namaAr: أَلْفِيَّةُ ابْنِ مَالِكٍ
 judulHalaman: الفية ابن مالك
-keterangan: Imam Ibnu Malik · nahwu & sharaf · 1002 bait
+pengarang: Imam Ibnu Malik
+bidang: Nahwu & Sharaf
 halamanAwal: 2
 pengarangAr: الْإِمَامُ مُحَمَّدُ بْنُ عَبْدِ اللّٰهِ بْنِ مَالِكٍ الْأَنْدَلُسِيُّ
+keteranganAr: ١٠٠٢ بَيْتٍ
 barisPerHalaman: 14
 ---
 @sampul
