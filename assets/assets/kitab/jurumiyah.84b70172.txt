@@ -3,7 +3,7 @@ namaAr: اَلْآجُرُّوْمِيَّةُ
 judulHalaman: الأجرومية
 keterangan: Imam Ibnu Ajurrum · nahwu · natsr (prosa)
 halamanAwal: 1
-pengarangAr: الْإِمَامُ مُحَمَّدُ بْنُ مُحَمَّدِ بْنِ آجُرُّوْمَ الصِّنْهَاجِيُّ
+pengarangAr: الْإِمَامُ مُحَمَّدُ بْنُ مُحَمَّدِ بْنِ دَاوُدَ الصِّنْهَاجِيُّ (ابْنُ آجُرُّوْمَ)
 barisPerHalaman: 12
 ---
 @sampul

@@ -2,14 +2,14 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.bin.3f150d97.json",
-      "hash": "3f150d97",
+      "url": "assets/AssetManifest.bin.35b297b9.json",
+      "hash": "35b297b9",
       "size": 882,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.d06f1052.bin",
-      "hash": "d06f1052",
+      "url": "assets/AssetManifest.eb58c4e3.bin",
+      "hash": "eb58c4e3",
       "size": 658,
       "urlHashed": true
     },
@@ -44,9 +44,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/kitab/aqidatul_awwam.24b34fc5.txt",
-      "hash": "24b34fc5",
-      "size": 8774,
+      "url": "assets/assets/kitab/aqidatul_awwam.dae4ca7d.txt",
+      "hash": "dae4ca7d",
+      "size": 8829,
       "urlHashed": true
     },
     {
@@ -56,9 +56,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/kitab/jurumiyah.b1b3f977.txt",
-      "hash": "b1b3f977",
-      "size": 34225,
+      "url": "assets/assets/kitab/jurumiyah.84b70172.txt",
+      "hash": "84b70172",
+      "size": 34254,
       "urlHashed": true
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "f0c8aae2",
+      "hash": "d9dc13f8",
       "size": 14522,
       "urlHashed": false
     },
@@ -218,9 +218,9 @@
       "urlHashed": false
     },
     {
-      "url": "main.dart.0ebaef9a.js",
-      "hash": "0ebaef9a",
-      "size": 2630659,
+      "url": "main.dart.988d1c11.js",
+      "hash": "988d1c11",
+      "size": 2633774,
       "urlHashed": true
     },
     {
