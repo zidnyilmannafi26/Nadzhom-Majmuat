@@ -357,7 +357,7 @@ class HalamanKitab extends StatelessWidget {
               const Spacer(flex: 2),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+                padding: const EdgeInsets.fromLTRB(16, 20, 16, 18),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
@@ -367,19 +367,10 @@ class HalamanKitab extends StatelessWidget {
                 child: Column(children: [
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(kitab.namaAr, style: _gaya(44, tebal: true).copyWith(height: 1.55, color: tinta)),
+                    child: Text(kitab.namaAr, style: _gaya(46, tebal: true).copyWith(height: 1.55, color: tinta)),
                   ),
-                  const SizedBox(height: 6),
-                  Container(width: 56, height: 1.5, color: const Color(0xFFD4A72C)),
                   const SizedBox(height: 8),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      kitab.nama.toUpperCase(),
-                      textDirection: TextDirection.ltr,
-                      style: const TextStyle(fontSize: 10.5, letterSpacing: 2.2, fontWeight: FontWeight.w700, color: emas),
-                    ),
-                  ),
+                  Container(width: 56, height: 1.5, color: const Color(0xFFD4A72C)),
                 ]),
               ),
               const Spacer(flex: 2),
@@ -396,7 +387,7 @@ class HalamanKitab extends StatelessWidget {
               Text(
                 kitab.pengarangAr,
                 textAlign: TextAlign.center,
-                style: _gaya(17.5, tebal: true).copyWith(height: 1.55, color: tinta),
+                style: _gaya(18, tebal: true).copyWith(height: 1.55, color: tinta),
               ),
               const Spacer(flex: 2),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -406,14 +397,21 @@ class HalamanKitab extends StatelessWidget {
                 const SizedBox(width: 10),
                 permata(4),
               ]),
-              if (kitab.keterangan.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    kitab.keterangan,
-                    textDirection: TextDirection.ltr,
-                    style: const TextStyle(fontSize: 10.5, color: emas, fontWeight: FontWeight.w500),
+              if (kitab.keteranganAr.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 3),
+                  decoration: BoxDecoration(
+                    color: const Color(0xB3FFFFFF),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0x446B5B1E), width: 0.8),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      kitab.keteranganAr,
+                      style: _gaya(13.5).copyWith(color: emas, height: 1.45),
+                    ),
                   ),
                 ),
               ],

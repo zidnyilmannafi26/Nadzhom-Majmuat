@@ -9,14 +9,16 @@ class Kitab {
     required this.nama,
     required this.namaAr,
     required this.judulHalaman,
-    required this.keterangan,
+    required this.pengarang,
+    required this.bidang,
     required this.pengarangAr,
+    required this.keteranganAr,
     required this.halamanAwal,
     required this.barisPerHalaman,
     required this.halaman,
   });
 
-  final String id, nama, namaAr, judulHalaman, keterangan, pengarangAr;
+  final String id, nama, namaAr, judulHalaman, pengarang, bidang, pengarangAr, keteranganAr;
   final int halamanAwal, barisPerHalaman;
   final List<List<Map<String, dynamic>>> halaman;
 
@@ -74,8 +76,10 @@ class Kitab {
       nama: meta['nama']!,
       namaAr: meta['namaAr']!,
       judulHalaman: meta['judulHalaman']!,
-      keterangan: meta['keterangan'] ?? '',
+      pengarang: meta['pengarang'] ?? '',
+      bidang: meta['bidang'] ?? '',
       pengarangAr: meta['pengarangAr'] ?? '',
+      keteranganAr: meta['keteranganAr'] ?? '',
       halamanAwal: int.parse(meta['halamanAwal']!),
       barisPerHalaman: per,
       halaman: paginasi(baris, per),

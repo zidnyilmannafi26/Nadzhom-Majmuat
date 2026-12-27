@@ -200,17 +200,43 @@ class _KartuKitab extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(kitab.nama, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 2),
-                        Text(kitab.keterangan, style: const TextStyle(fontSize: 12, color: Colors.black54)),
-                        if (terakhir != null)
-                          Container(
-                            margin: const EdgeInsets.only(top: 6),
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(color: const Color(0xFFFFF3C4), borderRadius: BorderRadius.circular(6)),
-                            child: Text('Lanjut hal. $terakhir',
-                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF5C4A00))),
+                        Text(kitab.nama, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1A1A1A))),
+                        if (kitab.pengarang.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            kitab.pengarang,
+                            style: const TextStyle(fontSize: 12.5, fontStyle: FontStyle.italic, color: Color(0xFF5C5338)),
                           ),
+                        ],
+                        if (kitab.bidang.isNotEmpty || terakhir != null) ...[
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            children: [
+                              if (kitab.bidang.isNotEmpty)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFFFF8DC),
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(color: const Color(0x406B5B1E), width: 0.8),
+                                  ),
+                                  child: Text(
+                                    kitab.bidang,
+                                    style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, letterSpacing: 0.4, color: Color(0xFF6B5B1E)),
+                                  ),
+                                ),
+                              if (terakhir != null)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  decoration: BoxDecoration(color: const Color(0xFFFFE680), borderRadius: BorderRadius.circular(6)),
+                                  child: Text('Lanjut hal. $terakhir',
+                                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFF3D3300))),
+                                ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),
